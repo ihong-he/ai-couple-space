@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760" font-family="'PingFang SC','Microsoft YaHei',sans-serif">
+<rect width="1200" height="760" fill="#fdf6f4"/>
+<rect width="210" height="760" fill="#ffffff"/>
+<circle cx="52" cy="56" r="26" fill="#e8b4c4"/>
+<text x="90" y="52" font-size="22" font-weight="700" fill="#333">小雅</text>
+<text x="90" y="78" font-size="13" fill="#999">【所在城市】，家里客厅…</text>
+<g font-size="17" fill="#666">
+<rect x="14" y="112" width="182" height="48" rx="14" fill="#8e2a45"/>
+<text x="52" y="143" fill="#fff" font-weight="700">♡ 总览</text>
+<text x="52" y="193">◯ 角色</text><text x="52" y="243">▦ 相册</text><text x="52" y="293">♧ 衣橱</text>
+<text x="52" y="343">♪ 声音</text><text x="52" y="393">◎ 场景</text><text x="52" y="443">▤ 故事</text><text x="52" y="493">▣ 备份</text>
+</g>
+<rect x="14" y="640" width="182" height="52" rx="26" fill="#8e2a45"/>
+<text x="105" y="673" font-size="17" fill="#fff" text-anchor="middle" font-weight="700">现在就找我</text>
+<text x="52" y="728" font-size="14" fill="#999">⇤ 折叠导航</text>
+<!-- hero left image right info -->
+<rect x="246" y="36" width="918" height="400" rx="24" fill="#ffffff"/>
+<defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6d9e2"/><stop offset="1" stop-color="#d98aa5"/></linearGradient></defs>
+<rect x="270" y="60" width="264" height="352" rx="18" fill="url(#g)"/>
+<circle cx="402" cy="170" r="52" fill="#fff" opacity=".75"/>
+<path d="M322 412 q80-120 160 0 z" fill="#fff" opacity=".75"/>
+<text x="402" y="392" font-size="14" fill="#8e2a45" text-anchor="middle">竖屏 3:4 状态大图 · 头脚完整</text>
+<text x="574" y="104" font-size="16" fill="#999">【所在城市】，家里客厅 · 晴 6–14°C · 1月1日星期四 10:00</text>
+<text x="574" y="168" font-size="46" font-weight="700" fill="#333">小雅</text>
+<text x="574" y="214" font-size="18" fill="#666">上午在家休息，想你了就来找你。</text>
+<text x="574" y="252" font-size="16" fill="#999">当前穿着跟随衣橱 · 声线跟随声音模块 · 数据只存一份</text>
+<g font-size="16" font-weight="700">
+<rect x="574" y="300" width="150" height="50" rx="25" fill="#8e2a45"/><text x="649" y="332" fill="#fff" text-anchor="middle">现在就找我</text>
+<rect x="740" y="300" width="120" height="50" rx="25" fill="#fbeef2"/><text x="800" y="332" fill="#8e2a45" text-anchor="middle">换穿搭</text>
+<rect x="876" y="300" width="120" height="50" rx="25" fill="#fbeef2"/><text x="936" y="332" fill="#8e2a45" text-anchor="middle">看照片</text>
+</g>
+<!-- cards -->
+<g font-size="17">
+<g fill="#fff"><rect x="246" y="464" width="216" height="120" rx="18"/><rect x="480" y="464" width="216" height="120" rx="18"/><rect x="714" y="464" width="216" height="120" rx="18"/><rect x="948" y="464" width="216" height="120" rx="18"/></g>
+<text x="270" y="506" font-weight="700" fill="#333">当前穿着</text><text x="270" y="540" fill="#999" font-size="15">米色针织裙穿搭</text>
+<text x="504" y="506" font-weight="700" fill="#333">声音</text><text x="504" y="540" fill="#999" font-size="15">轻柔声线 · 语音回复开</text>
+<text x="738" y="506" font-weight="700" fill="#333">身边的人</text><text x="738" y="540" fill="#999" font-size="15">【闺蜜名】 · 闺蜜</text>
+<text x="972" y="506" font-weight="700" fill="#333">相册</text><text x="972" y="540" fill="#999" font-size="15">58 张 · 收藏 4</text>
+</g>
+<text x="246" y="640" font-size="20" font-weight="700" fill="#333">最近的照片</text>
+<g fill="url(#g)"><rect x="246" y="660" width="104" height="80" rx="12"/><rect x="364" y="660" width="104" height="80" rx="12"/><rect x="482" y="660" width="104" height="80" rx="12"/><rect x="600" y="660" width="104" height="80" rx="12"/><rect x="718" y="660" width="104" height="80" rx="12"/><rect x="836" y="660" width="104" height="80" rx="12"/><rect x="954" y="660" width="104" height="80" rx="12"/><rect x="1072" y="660" width="92" height="80" rx="12"/></g>
+</svg>
