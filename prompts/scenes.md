@@ -25,7 +25,7 @@
 | category | enum | 是 | 分类：`家里` / `办公室` / `外出`，三选一，不许自由文本 |
 | description | string | 否 | 场景描述：布局、家具、光线、氛围；生图时拼进提示词，写具体（如「米色沙发靠窗，落地灯，木地板」） |
 | imageUrl | string | 否 | **原图**地址；大图预览、下载、生图参照用原图 |
-| thumbnailUrl | string | 否 | **缩略图**地址（长边约 720px）；列表加载用缩略图。入库时由原图自动生成，不要求用户上传两份 |
+| thumbnailUrl | string | 否 | **缩略图**地址（长边 480px，优先 WebP）；列表加载用缩略图。入库时由原图自动生成，不要求用户上传两份 |
 | isFavorite | boolean | 是 | 是否收藏；收藏的在列表置顶或有收藏筛选 |
 | createdAt | string (ISO) | 是 | 创建时间 |
 | updatedAt | string (ISO) | 是 | 最近修改时间 |
@@ -65,8 +65,8 @@
 
 ### 角色位置与场景对应
 
-- 角色模块的当前位置/状态变化时，场景库里要有对应项：角色在「书房」时场景库应有「书房」；没有就按上条补建，再让生图/故事引用它。
-- 总览/角色状态里展示的地点名应能对应到场景 name；对不上时以场景库为准绳对账（见 `data-linkage.md`），不许两边各写一个名字。
+- 角色模块保存 `currentSceneId` 和状态。常驻地点按上节复用或补建场景，再通过角色 `updatestatus` 绑定。一次性地点可只填位置文字并清空旧场景引用。
+- 已绑定时用场景名展示地点，改名自动跟随。回收或删除绑定场景时解除引用并保留最后的位置文字，不改写角色心情、活动或历史记录。
 
 ### 同名合并与时段区分
 
@@ -77,7 +77,7 @@
 ### 与其他模块的引用
 
 - 故事支线的 scene 字段优先从场景库选；支线里新出现的地点开启后回写场景库（见 `story-space.md`）。
-- 生图选背景时按角色当前位置匹配场景 name，取其原图作参照、description 拼提示词；匹配不到时先补建场景再生成，不用无关背景凑数。
+- 生图背景优先用角色 `currentSceneId` 对应的有效场景原图和描述。一次性地点可按位置文字生成，不强制创建场景。
 
 ## 动作清单（actions）
 
@@ -86,7 +86,7 @@
 | listscenes | category?, favoriteOnly?, includeTrashed? | 场景列表（缩略图地址）；默认不含回收站 |
 | addscene | name, category, description, imageUrl? | 新增场景；同名时合并更新并返回已有条目（标记 merged） |
 | updatescene | id, 可改字段 | 编辑 name/category/description/图片 |
-| togglefavorite | id | 收藏/取消收藏，返回新状态 |
+| scenesetfavorite | id, favorite | 写入目标布尔值并返回实际状态，同值重试不反转 |
 | deletescene | id | 移入回收站（trashed=true） |
 | restorescene | id | 从回收站恢复 |
 | regeneratesceneimage | id, description? | 按描述重新生成空场景图，更新原图与缩略图 |

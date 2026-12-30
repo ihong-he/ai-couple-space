@@ -94,7 +94,7 @@
 
 1. 新建故事旁聊，标题取 sideChatTitle（空则取 title）；
 2. 在旁聊发出开场白 opening（空则按 setting/mood 现拟一句开场）；
-3. 角色状态切到支线设定：位置=scene、穿搭=outfit（衣橱里有对应穿搭则设为当前穿着）、心情=mood（同步细节见 `data-linkage.md`）；
+3. 角色状态切到支线设定：通过角色 `updatestatus` 更新位置、场景引用和心情。若衣橱有对应穿搭，通过 `wardrobesetcurrent` 切换，未匹配到则保留现有穿着（同步细节见 `data-linkage.md`）；
 4. 支线 status=进行中，openCount+1，lastOpenedAt=当前时间，并 `recordlaunch` 记录本次开启（旁聊标识、时间）；
 5. 剧情中产生的照片进相册（带人物标签）、新服装进衣橱、新场景进场景模块——开启时先把支线里 scene/outfit 中库里没有的项补建进去，剧情中新增的随产生随回写。
 
@@ -117,7 +117,7 @@
 | recordlaunch | id, sideChat 标识, 时间 | 记录一次开启结果（开启在聊天侧完成时回写） |
 | deletestory | id | 删除预设，不影响已开启旁聊 |
 | duplicatestory | id | 复制为新草稿 |
-| setfavorite | id, isFavorite | 收藏/取消收藏 |
+| storysetfavorite | id, favorite | 将 isFavorite 设为目标布尔值并返回实际状态，同值重试不反转 |
 | draftstory | 一句话想法 | 拟草稿返回字段对象，**不落库** |
 
 ## 已知坑
